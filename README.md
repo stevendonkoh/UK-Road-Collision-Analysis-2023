@@ -221,7 +221,6 @@ The raw dataset and Excel workbook are not currently included.
 - Document the exact Excel preparation and data-quality checks.
 - Add a reproducible database setup/import guide if the required steps can be documented.
 - Replace local authority codes in the dashboard with readable district names.
-- Capture clean dashboard screenshots without recovery notifications or desktop overlays.
 - Validate the reported findings against the original dataset and reconcile the 12 records not included in the urban/rural totals.
 
 ## Author
