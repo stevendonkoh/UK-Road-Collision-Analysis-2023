@@ -71,7 +71,6 @@ The original data file is not included in this repository. The fields used in th
 | Microsoft Excel | Initial inspection and preparation of the source data before database analysis. The exact cleaning operations are not yet documented. |
 | MySQL | Aggregation, filtering, sorting, conditional labels, grouped percentages and analysis across the project questions. |
 | Microsoft Power BI | Creation of a two-page report with KPI cards, charts and slicers. |
-| Power BI calculations | Used in the report to support the dashboard visuals and KPIs. |
 
 CSV is the source file format, not an analytical tool.
 
