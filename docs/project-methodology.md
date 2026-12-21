@@ -21,7 +21,7 @@ The collision-level table is the unit of analysis. The dataset covers Great Brit
 
 Microsoft Excel was used for the initial inspection and preparation of the source data before database analysis.
 
-The preparation stage is important because the quality of the subsequent SQL queries and dashboard depends on having a consistent working dataset. The project then used a prepared analysis table with the name `road_collisions_2023`.
+The preparation stage is important because the quality of the subsequent SQL queries and dashboard depends on having a consistent working dataset. The project then used a prepared analysis table with the name `road_saftey_collision_analysis`.
 
 The prepared table contains 51 columns. It includes source collision attributes and descriptive or derived fields used in the analysis, such as:
 - `severity_label` — readable collision severity category.
@@ -113,7 +113,7 @@ The analysis is descriptive and covers one calendar year. It does not adjust for
 To reproduce the analysis:
 1. Download the 2023 collision dataset from the official DfT source.
 2. Inspect and prepare it in Microsoft Excel.
-3. Import the prepared data into MySQL as `road_collisions_2023`.
+3. Import the prepared data into MySQL as `road_saftey_collision_analysis`.
 4. Execute the SQL analysis script.
 5. Open the Power BI report and reconnect the data source if required.
 6. Validate report totals and category distributions against SQL outputs.
