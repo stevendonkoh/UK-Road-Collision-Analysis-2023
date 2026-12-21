@@ -23,7 +23,7 @@ I used **Microsoft Excel** for initial data inspection and preparation, **MySQL*
 
 Road safety stakeholders need to understand where and when collisions are frequently recorded and how the severity of those collisions varies across different conditions. Raw collision records contain many fields and coded categories, making it difficult to identify useful patterns without preparation and analysis.
 
-I used the 2023 collision data to answer practical descriptive questions about collision frequency and severity. The project is intended to support further investigation; it does not measure collision risk per journey or prove that any particular condition causes a collision.
+I used the 2023 collision data to examine collision frequency and severity across different times, locations and road conditions. The analysis describes patterns in the recorded data; it does not measure risk per journey or establish causes.
 
 ## 2. Objectives and questions
 
@@ -59,7 +59,7 @@ Examples of fields visible in the SQL analysis include `collision_index`, `colli
 - [2023 collision CSV file](https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv)
 - [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
-The source is documented as available under the Open Government Licence. Check the current DfT source page and licence conditions before reusing or redistributing the data. The dataset is published through the DfT Road Safety Open Data portal. The source page provides the dataset files and reuse information.
+The DfT publishes the dataset through its Road Safety Open Data portal. The source page provides the dataset files and reuse information.
 
 The original data file is not included in this repository. The fields used in the analysis are described in the [data dictionary](docs/data-dictionary.md).
 
@@ -71,15 +71,13 @@ The original data file is not included in this repository. The fields used in th
 | MySQL | Aggregation, filtering, sorting, conditional labels, grouped percentages and analysis across the project questions. |
 | Microsoft Power BI | Creation of a two-page report with KPI cards, charts and slicers. |
 
-CSV is the source file format, not an analytical tool.
-
 The SQL script demonstrates `COUNT()`, `GROUP BY`, `ORDER BY`, `CASE`, common table expressions, window functions such as `SUM() OVER (PARTITION BY ...)`, `HAVING` and `ROUND()`.
 
 ## 5. Data preparation
 
 I used Excel to inspect and prepare the source data before loading the working dataset into MySQL. The prepared analysis table is documented as containing 51 columns, including fields used to support analysis by severity, weekday, hour and time period.
 
-The repository focuses on the analysis workflow and does not list each individual Excel transformation.
+The repository does not include a step-by-step record of the Excel preparation.
 
 The SQL queries also translate selected numeric codes into readable labels, including urban/rural area and weather categories. Code mappings should be checked against the relevant DfT lookup tables before extending or changing the analysis.
 
@@ -102,7 +100,7 @@ For severity percentages, the denominator is generally the total number of colli
 
 ## 7. Key findings
 
-The figures below are the results currently recorded in the project's analysis notes and SQL documentation. They have not been independently recalculated from the original source file.
+The figures below are the results recorded during the project. They have not been independently recalculated from the original source file.
 
 ### Overall collision severity
 
