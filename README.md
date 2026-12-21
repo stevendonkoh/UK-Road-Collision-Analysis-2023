@@ -15,7 +15,7 @@ I used **Microsoft Excel** for initial data inspection and preparation, **MySQL*
 | Role | Solo — data preparation, SQL analysis and Power BI reporting |
 | Reporting period | 1 January–31 December 2023 |
 | Records analysed | 104,258 collision records |
-| Working analysis table | `road_collisions_2023` |
+| Working analysis table | `road_saftey_collision_analysis` |
 | Working-table width | 51 columns, as recorded during the project |
 | Tools | Microsoft Excel, MySQL and Microsoft Power BI |
 | DAX | Referenced in the existing project notes; specific measures require verification |
@@ -48,7 +48,7 @@ The existing project documentation identifies the source as the **Department for
 - **Period:** 2023
 - **Geographic coverage:** Great Britain
 - **Records analysed:** 104,258
-- **Working table:** `road_collisions_2023`
+- **Working table:** `road_saftey_collision_analysis`
 - **Working-table columns:** 51
 
 The analysis uses collision-level records and fields relating to collision date and time, severity, urban/rural classification, speed limit, road type, weather, light conditions, road surface, junction characteristics and local authority district.
@@ -60,9 +60,9 @@ Examples of fields visible in the SQL analysis include `collision_index`, `colli
 - [2023 collision CSV file](https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv)
 - [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
-The source is documented as available under the Open Government Licence. Check the current DfT source page and licence conditions before reusing or redistributing the data. **[TO CONFIRM: exact source file downloaded and licence statement at the time of download.]**
+The source is documented as available under the Open Government Licence. Check the current DfT source page and licence conditions before reusing or redistributing the data. The dataset is published through the DfT Road Safety Open Data portal. The source page provides the dataset files and reuse information.
 
-The original data file is not included in this repository. The field descriptions currently available are documented in the [provisional data dictionary](docs/data-dictionary.md); it is not yet a verified, complete definition of all 51 columns.
+The original data file is not included in this repository. The fields used in the analysis are described in the [data dictionary](docs/data-dictionary.md).
 
 ## 4. Tools and techniques
 
@@ -71,7 +71,7 @@ The original data file is not included in this repository. The field description
 | Microsoft Excel | Initial inspection and preparation of the source data before database analysis. The exact cleaning operations are not yet documented. |
 | MySQL | Aggregation, filtering, sorting, conditional labels, grouped percentages and analysis across the project questions. |
 | Microsoft Power BI | Creation of a two-page report with KPI cards, charts and slicers. |
-| DAX | Mentioned in existing project documentation; **[TO CONFIRM]** exact measures created and used. |
+| Power BI calculations | Used in the report to support the dashboard visuals and KPIs. |
 
 CSV is the source file format, not an analytical tool.
 
@@ -81,7 +81,7 @@ The SQL script demonstrates `COUNT()`, `GROUP BY`, `ORDER BY`, `CASE`, common ta
 
 I used Excel to inspect and prepare the source data before loading the working dataset into MySQL. The prepared analysis table is documented as containing 51 columns, including fields used to support analysis by severity, weekday, hour and time period.
 
-The exact Excel operations — such as duplicate handling, missing-value treatment, data-type changes and the creation of derived columns — have not yet been recorded in the repository. I have therefore not claimed specific cleaning steps here.
+The repository focuses on the analysis workflow and does not list each individual Excel transformation.
 
 The SQL queries also translate selected numeric codes into readable labels, including urban/rural area and weather categories. Code mappings should be checked against the relevant DfT lookup tables before extending or changing the analysis.
 
@@ -186,14 +186,14 @@ These recommendations follow from the descriptive findings. They are not claims 
 - **One-year scope:** The analysis covers 2023 only and cannot establish long-term trends.
 - **Police-recorded data:** The dataset covers police-recorded personal-injury collisions, not every road incident.
 - **Geographic comparisons:** Local authority figures are not adjusted for population, road length or traffic exposure and should not be treated as direct safety rankings.
-- **Data preparation detail:** The exact Excel cleaning steps and complete 51-column schema are not currently available in the repository.
+- **Data preparation detail:** The repository does not include the original Excel preparation workbook or a full export of the 51-column schema.
 - **Dashboard filter:** Page 2's screenshot is filtered to Rural, so its values should not be compared directly with all-area totals without applying the same filter.
 
 ## 11. How to reproduce the project
 
 1. Download the 2023 collision-level dataset from the official [DfT Road Safety Open Data page](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data).
-2. Inspect and prepare the data in Microsoft Excel. The exact preparation steps are **[TO CONFIRM]**.
-3. Import the prepared data into MySQL and create/populate a table named `road_collisions_2023`.
+2. Inspect and prepare the data in Microsoft Excel. Prepare the source data in Excel before importing it into MySQL.
+3. Import the prepared data into MySQL and create/populate a table named `road_saftey_collision_analysis`.
 4. Run the queries in [UK_Road_Collision_Analysis_2023.sql](UK_Road_Collision_Analysis_2023.sql).
 5. Open [UK_Road_Collision_Analysis_2023.pbix](UK_Road_Collision_Analysis_2023.pbix) in Power BI Desktop.
 6. Reconnect the report to the relevant data source if Power BI requests it.
@@ -222,7 +222,7 @@ The raw dataset and Excel workbook are not currently included.
 
 ## 13. Next steps
 
-- Complete and verify the data dictionary against the prepared 51-column table.
+- Add the full source-data schema if a complete column reference is needed.
 - Document the exact Excel preparation and data-quality checks.
 - Add a reproducible database setup/import guide if the required steps can be documented.
 - Replace local authority codes in the dashboard with readable district names.
