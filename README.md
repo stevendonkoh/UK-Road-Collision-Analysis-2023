@@ -1,130 +1,112 @@
 # Great Britain Road Collision Analysis (2023)
 
-An end-to-end data analytics portfolio project examining police-recorded road collisions across **Great Britain** during 2023. The project uses **Microsoft Excel** for data inspection and preparation, **MySQL** for structured analysis, and **Power BI** for interactive reporting.
+I analysed **104,258 police-recorded road collisions across Great Britain in 2023** to understand when and where collisions occurred and how recorded severity varied across road and environmental conditions. The analysis found that rural collisions had a higher fatal share than urban collisions (**2.81% compared with 0.81%**), while the highest collision volume occurred in June (**9,750 records**).
 
-> **Geographic note:** The official STATS19 collision dataset covers Great Britain (England, Scotland and Wales), not Northern Ireland. The repository name retains the original project title, but the analysis and documentation use the more precise geographic description.
+I used **Microsoft Excel** for initial data inspection and preparation, **MySQL** for analysis, and **Power BI** to present the results in a two-page interactive report. This is an independent project completed by me and prepared as a portfolio example for junior data analyst roles.
 
-## Project at a glance
+> **Geographic scope:** The STATS19 collision dataset documented for this project covers Great Britain (England, Scotland and Wales), not Northern Ireland. The repository name retains “UK”, but the analysis refers to Great Britain for accuracy.
 
-| Project detail | Description |
+## Project overview
+
+| Detail | Description |
 |---|---|
-| Project type | End-to-end data analysis / business intelligence |
-| Subject | Road collision frequency and severity |
+| Project | Great Britain Road Collision Analysis (2023) |
+| Project type | Independent data analysis and business intelligence |
+| Role | Solo — data preparation, SQL analysis and Power BI reporting |
 | Reporting period | 1 January–31 December 2023 |
 | Records analysed | 104,258 collision records |
-| Working analysis table | 51 columns, including prepared/derived fields |
-| Data preparation | Microsoft Excel |
-| Querying and analysis | MySQL |
-| Visualisation | Microsoft Power BI |
-| Measures and calculations | DAX |
-| Dataset | UK Department for Transport STATS19 collision data |
+| Working analysis table | `road_collisions_2023` |
+| Working-table width | 51 columns, as recorded during the project |
+| Tools | Microsoft Excel, MySQL and Microsoft Power BI |
+| DAX | Referenced in the existing project notes; specific measures require verification |
 
 ## 1. Business problem
 
-Road safety authorities and transport planners need to understand not only how many collisions occur, but also where and when they happen and which recorded road, environmental and junction conditions are associated with more severe outcomes.
+Road safety stakeholders need to understand where and when collisions are frequently recorded and how the severity of those collisions varies across different conditions. Raw collision records contain many fields and coded categories, making it difficult to identify useful patterns without preparation and analysis.
 
-A large collision dataset can be difficult to interpret in its original coded form. This project turns the 2023 collision records into a set of descriptive analyses and an interactive dashboard that makes patterns easier to explore.
+I used the 2023 collision data to answer practical descriptive questions about collision frequency and severity. The project is intended to support further investigation; it does not measure collision risk per journey or prove that any particular condition causes a collision.
 
-The project is exploratory and descriptive. It does not estimate the probability of a collision per journey or prove that any single condition causes a collision or a particular level of severity.
+## 2. Objectives and questions
 
-## 2. Project objectives
+I set out to answer the following questions:
 
-The analysis was designed to answer the following questions:
+1. How many collisions were recorded in 2023?
+2. Which months, weekdays and hours had the highest collision counts?
+3. How did the distribution of collision severity vary by time of day?
+4. How did collision frequency and severity compare between urban and rural areas?
+5. How did severity vary across speed limits and road types?
+6. How did recorded weather and lighting conditions relate to collision severity?
+7. How did road-surface and junction categories relate to collision frequency and severity?
+8. How did collision counts and severity vary across local authority districts?
 
-1. How many collisions were recorded during 2023?
-2. Which months, days of the week and hours recorded the most collisions?
-3. How does collision severity vary across different periods of the day?
-4. How do collision frequency and severity compare between urban and rural areas?
-5. How does the severity distribution vary across speed limits and road types?
-6. How do recorded weather conditions relate to collision severity?
-7. How do lighting conditions relate to collision severity?
-8. How do road-surface conditions relate to collision severity?
-9. How do junction characteristics relate to collision frequency and severity?
-10. How do collision frequency and severity vary across local authority districts?
+## 3. Dataset
 
-## 3. Tools and technologies
+The existing project documentation identifies the source as the **Department for Transport's STATS19 collision-level dataset for 2023**.
 
-| Tool | Role in the project |
-|---|---|
-| **Microsoft Excel** | Initial inspection and preparation of the collision data before analysis. |
-| **MySQL** | Querying the prepared dataset, grouping records, calculating counts and percentages, translating coded values into readable categories, and comparing severity distributions. |
-| **Microsoft Power BI** | Building the interactive report and presenting the analysis through charts, KPIs and report pages. |
-| **DAX** | Creating report calculations and measures used in the Power BI analysis. |
-
-**File-format clarification:** CSV is the format of the source data file; it is not an analytical tool used in this project.
-
-## 4. Dataset
-
-The project uses the Department for Transport's 2023 STATS19 collision-level dataset. The source records are police-reported personal-injury road collisions across Great Britain.
-
-- **Reporting year:** 2023
-- **Analytical grain:** One record per collision
+- **Publisher:** UK Department for Transport (DfT)
+- **Dataset:** STATS19 road safety open data — collision records
+- **Period:** 2023
+- **Geographic coverage:** Great Britain
 - **Records analysed:** 104,258
 - **Working table:** `road_collisions_2023`
-- **Working-table fields:** 51 columns in the prepared project dataset, including additional descriptive or derived fields used during analysis.
+- **Working-table columns:** 51
 
-The analysis uses fields covering collision date and time, collision severity, urban/rural classification, speed limit, road type, weather, light conditions, road surface, junction characteristics and local authority district.
+The analysis uses collision-level records and fields relating to collision date and time, severity, urban/rural classification, speed limit, road type, weather, light conditions, road surface, junction characteristics and local authority district.
 
-Examples of prepared or derived fields used in the SQL analysis include `severity_label`, `day_name`, `hour` and `time_period`. The SQL script also translates selected numeric source codes into human-readable categories for interpretation.
+Examples of fields visible in the SQL analysis include `collision_index`, `collision_date`, `severity_label`, `day_name`, `hour`, `time_period`, `urban_or_rural_area`, `speed_limit`, `road_type`, `weather_conditions`, `light_conditions` and `local_authority_ons_district`.
 
-**Official source:** [Department for Transport — Road Safety Open Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data). The individual 2023 collision file is listed under the 2023 downloads. The direct source file is [dft-road-casualty-statistics-collision-2023.csv](https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv).
+**Source links**
+- [DfT — Road Safety Open Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data)
+- [2023 collision CSV file](https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2023.csv)
+- [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 
-**Licence:** The Road Safety Data catalogue identifies the dataset as available under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Refer to the source page and licence terms when reusing the data.
+The source is documented as available under the Open Government Licence. Check the current DfT source page and licence conditions before reusing or redistributing the data. **[TO CONFIRM: exact source file downloaded and licence statement at the time of download.]**
 
-## 5. Data preparation and analysis workflow
+The original data file is not included in this repository. The field descriptions currently available are documented in the [provisional data dictionary](docs/data-dictionary.md); it is not yet a verified, complete definition of all 51 columns.
 
-The project followed this workflow:
+## 4. Tools and techniques
 
-1. **Source the data:** Obtain the 2023 collision-level dataset from the Department for Transport.
-2. **Inspect and prepare in Excel:** Review the dataset structure, inspect fields and data types, and prepare the working data for analysis.
-3. **Load into MySQL:** Store the prepared records in the `road_collisions_2023` table.
-4. **Analyse with SQL:** Use aggregations, conditional expressions, common table expressions and window functions to answer the project questions.
-5. **Build the Power BI report:** Present the results in two report pages and use DAX for report calculations.
-6. **Review the outputs:** Compare headline totals and category distributions with the SQL analysis and interpret percentages alongside their underlying counts.
+| Tool | How I used it |
+|---|---|
+| Microsoft Excel | Initial inspection and preparation of the source data before database analysis. The exact cleaning operations are not yet documented. |
+| MySQL | Aggregation, filtering, sorting, conditional labels, grouped percentages and analysis across the project questions. |
+| Microsoft Power BI | Creation of a two-page report with KPI cards, charts and slicers. |
+| DAX | Mentioned in existing project documentation; **[TO CONFIRM]** exact measures created and used. |
 
-For a fuller description of the workflow and analytical approach, see [Project Methodology](docs/project-methodology.md).
+CSV is the source file format, not an analytical tool.
 
-## 6. Power BI dashboard
+The SQL script demonstrates `COUNT()`, `GROUP BY`, `ORDER BY`, `CASE`, common table expressions, window functions such as `SUM() OVER (PARTITION BY ...)`, `HAVING` and `ROUND()`.
 
-The report is organised into two pages.
+## 5. Data preparation
 
-### Page 1 — Collision Overview
+I used Excel to inspect and prepare the source data before loading the working dataset into MySQL. The prepared analysis table is documented as containing 51 columns, including fields used to support analysis by severity, weekday, hour and time period.
 
-This page provides a high-level view of the collision dataset, including:
+The exact Excel operations — such as duplicate handling, missing-value treatment, data-type changes and the creation of derived columns — have not yet been recorded in the repository. I have therefore not claimed specific cleaning steps here.
 
-- Total collision KPI
-- Collision severity distribution
-- Monthly collision trend
-- Collisions by day of the week
-- Collisions by hour
-- Urban and rural collision comparison
+The SQL queries also translate selected numeric codes into readable labels, including urban/rural area and weather categories. Code mappings should be checked against the relevant DfT lookup tables before extending or changing the analysis.
 
-### Page 2 — Severity & Contributing Factors
+## 6. Analysis approach
 
-This page examines how collision severity is distributed across selected conditions and locations, including:
+I organised the SQL analysis around ten themes:
 
-- Speed limits and road types
-- Weather conditions
-- Lighting conditions
-- Road-surface conditions
-- Junction characteristics
-- Local authority districts
+1. Overall collision volume.
+2. Monthly collision pattern.
+3. Weekday distribution.
+4. Hourly distribution.
+5. Severity by time of day.
+6. Urban and rural comparison.
+7. Speed limits and road types.
+8. Weather and lighting conditions.
+9. Road surface and junction characteristics.
+10. Local authority district comparisons.
 
-### Dashboard screenshots
-
-**Collision Overview**
-
-![Collision Overview dashboard](Screenshot%202026-12-20%20222135.png)
-
-**Severity & Contributing Factors**
-
-![Severity and contributing factors dashboard](Screenshot%202026-12-21%20020034.png)
-
-Open the [Power BI report](UK_Road_Collision_Analysis_2023.pbix) in Power BI Desktop to explore the report.
+For severity percentages, the denominator is generally the total number of collisions within the category being examined. For example, the rural fatal share is the number of fatal collisions in rural areas divided by all collisions classified as rural. This is a **within-category severity share**, not a collision rate per journey or vehicle.
 
 ## 7. Key findings
 
-### Overall severity
+The figures below are the results currently recorded in the project's analysis notes and SQL documentation. They have not been independently recalculated from the original source file.
+
+### Overall collision severity
 
 A total of **104,258 collisions** were analysed.
 
@@ -137,71 +119,118 @@ A total of **104,258 collisions** were analysed.
 
 ### Time patterns
 
-- **June** recorded the most collisions (9,750), while **February** recorded the fewest (7,558).
-- **Friday** had the highest weekday total (17,118); **Sunday** had the lowest (11,699).
-- **17:00** was the busiest hour, with 9,216 collisions.
-- Dawn had the highest fatal share among the time-of-day groups shown in the analysis (3.35%).
+- **June** recorded the highest monthly count: **9,750**.
+- **February** recorded the lowest monthly count: **7,558**.
+- **Friday** recorded the highest weekday count: **17,118**; Sunday recorded the lowest: **11,699**.
+- **17:00** was the busiest hour, with **9,216** collisions.
+- Dawn had the highest fatal share among the time-of-day groups in the analysis: **3.35%**.
 
-### Location and road context
+### Urban and rural comparison
 
-- Urban areas recorded 70,312 collisions and rural areas recorded 33,934.
-- The fatal share was higher in rural collisions (2.81%) than in urban collisions (0.81%).
-- Among the speed-limit/road-type combinations examined, 60 mph single carriageways had a fatal share of 4.10%.
-- Darkness with no streetlights had a fatal share of 4.28%, compared with 1.20% in daylight.
-- Flooded road surfaces had a fatal share of 4.47%, representing 8 fatal collisions among 179 collisions.
-- The largest junction-related frequency was recorded away from a junction or not at/within 20 metres of one (42,978). Among named junction types, T/staggered junctions were most frequent (29,039).
+| Area | Collisions | Fatal share |
+|---|---:|---:|
+| Urban | 70,312 | 0.81% |
+| Rural | 33,934 | 2.81% |
 
-These are descriptive findings from the recorded collision data. Percentages should always be interpreted alongside the number of records in each category.
+Urban areas recorded more collisions overall, but the fatal share among recorded rural collisions was higher. This is a difference in severity distribution, not proof that an individual journey on a rural road is more likely to result in a fatal collision.
 
-See [Detailed Analysis Findings](docs/analysis-findings.md) for the full breakdown and interpretation.
+### Road and environmental conditions
 
-## 8. Recommendations and practical implications
+- The 30 mph single-carriageway combination recorded the largest collision count: **43,550**.
+- Among the speed-limit and road-type combinations examined, 60 mph single carriageways had a fatal share of **4.10%**.
+- Darkness with no streetlights had a fatal share of **4.28%**, compared with **1.20%** in daylight.
+- Flooded road surfaces had a fatal share of **4.47%**, representing **8 fatal collisions among 179 collisions** in that category.
+- The largest junction-related frequency was recorded away from a junction or not at/within 20 metres of one: **42,978**. Among named junction types, T or staggered junctions recorded **29,039**.
 
-The results suggest several areas that road-safety stakeholders may wish to investigate further:
+Small categories, especially the flooded-road group, should be interpreted alongside their underlying counts.
 
-- **Prioritise time-based investigation:** The higher collision volumes around weekday travel periods and the 17:00 peak can inform more detailed traffic-management and safety studies.
-- **Investigate rural road severity:** The higher fatal share in rural collisions warrants further examination alongside traffic exposure, road design and travel speeds.
-- **Review higher-speed road environments:** The observed severity patterns on higher-speed single carriageways support further engineering and enforcement research.
-- **Assess visibility conditions:** The difference between daylight and unlit-darkness severity shares supports further investigation of visibility, road design and lighting.
-- **Treat small categories cautiously:** The flooded-road result is based on a small number of records and should not be used alone to set priorities.
+See [Detailed Analysis Findings](docs/analysis-findings.md) for additional results and interpretation.
 
-These are directions for further investigation, not causal conclusions or policy prescriptions established by this analysis.
+## 8. Power BI dashboard
 
-## 9. Limitations
+The report contains two pages.
 
-- **No exposure adjustment:** Counts and severity shares are not rates per journey, vehicle, kilometre travelled or road length.
-- **No causal inference:** The analysis identifies associations in recorded data; it cannot show that weather, lighting, road type or another factor caused a collision or its severity.
-- **Small-category effects:** Percentages from categories with few records can change substantially with a small number of additional cases.
-- **Geographic comparability:** Local authority results are not adjusted for population, traffic volume, road length or differences in reporting context.
-- **Police-reported data:** The dataset represents collisions reported to and recorded by the police and should not be interpreted as a complete record of every road incident.
-- **Descriptive scope:** The project analyses one calendar year and does not establish long-term trends or evaluate the effect of a road-safety intervention.
+### Page 1 — Collision Overview
 
-## 10. Repository contents
+This page presents the overall collision count, severity distribution, monthly trend, collisions by weekday and hour, and an urban/rural comparison.
 
-| File | Description |
+![Collision Overview dashboard](Screenshot%202026-12-20%20222135.png)
+
+### Page 2 — Severity & Contributing Factors
+
+This page compares severity across speed limits, lighting, road-surface and weather conditions, and presents local authority and junction-related charts.
+
+![Severity and contributing factors dashboard](Screenshot%202026-12-21%20020034.png)
+
+**Screenshot context:** The second screenshot has the Area Type slicer set to **Rural**. Its local authority and junction figures therefore represent the filtered rural subset, not all 104,258 collisions. The local authority chart currently displays district codes rather than readable authority names.
+
+The interactive report is available as [UK_Road_Collision_Analysis_2023.pbix](UK_Road_Collision_Analysis_2023.pbix). Open it in Power BI Desktop; a data-source reconnection may be required.
+
+## 9. Recommendations for further investigation
+
+These recommendations follow from the descriptive findings. They are not claims that the project itself changed road safety outcomes.
+
+| Finding | Suggested next step |
 |---|---|
-| [Power BI report](UK_Road_Collision_Analysis_2023.pbix) | Interactive two-page Power BI report. |
-| [SQL analysis script](UK_Road_Collision_Analysis_2023.sql) | SQL queries used for the ten analysis themes. |
-| [Collision Overview screenshot](Screenshot%202026-12-20%20222135.png) | Preview of dashboard page 1. |
-| [Severity & Contributing Factors screenshot](Screenshot%202026-12-21%20020034.png) | Preview of dashboard page 2. |
-| [Project Methodology](docs/project-methodology.md) | Project workflow, analysis design and technical approach. |
-| [Analysis Findings](docs/analysis-findings.md) | Detailed results and interpretations. |
-| [Data Notes](docs/data-notes.md) | Dataset details, preparation notes, reproducibility and limitations. |
+| Friday and the 17:00 hour had the highest collision counts. | Examine traffic volume and travel patterns by hour and weekday before considering targeted traffic-management measures. |
+| Rural collisions had a higher fatal share than urban collisions. | Investigate rural road design, speed, vehicle mix and traffic exposure to understand the difference more fully. |
+| 60 mph single carriageways had a higher fatal share than some other speed-limit/road-type groups. | Review these road environments alongside road geometry, traffic volume and vehicle speeds. |
+| Darkness with no streetlights had a higher fatal share than daylight. | Examine visibility, lighting provision and other factors that may differ between these collision groups. |
+| Flooded roads had a high fatal share but only 179 collisions. | Treat this as a signal for further investigation, not a standalone priority measure; validate with more years of data. |
 
-The raw data file is not included in this repository at present. Use the official Department for Transport source linked above to obtain the dataset. This avoids maintaining a separate copy of the source data in the repository.
+## 10. Limitations and assumptions
 
-## 11. Reproducing the project
+- **No exposure adjustment:** The analysis does not account for traffic volume, vehicle-kilometres, distance travelled, road length, population or number of journeys.
+- **No causal inference:** The results show patterns and associations in recorded data. They do not prove that weather, lighting, speed limit or road type caused a collision or its severity.
+- **Small categories:** Percentages based on small numbers of records can be unstable.
+- **One-year scope:** The analysis covers 2023 only and cannot establish long-term trends.
+- **Police-recorded data:** The dataset covers police-recorded personal-injury collisions, not every road incident.
+- **Geographic comparisons:** Local authority figures are not adjusted for population, road length or traffic exposure and should not be treated as direct safety rankings.
+- **Data preparation detail:** The exact Excel cleaning steps and complete 51-column schema are not currently available in the repository.
+- **Dashboard filter:** Page 2's screenshot is filtered to Rural, so its values should not be compared directly with all-area totals without applying the same filter.
 
-1. Download the 2023 collision dataset from the official [Department for Transport data page](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data).
-2. Inspect and prepare the data in Microsoft Excel.
-3. Import the prepared data into MySQL and name the table `road_collisions_2023`.
-4. Run the queries in [UK_Road_Collision_Analysis_2023.sql](UK_Road_Collision_Analysis_2023.sql). The script assumes that the table has already been created and loaded; it does not create the table or import the source file.
-5. Open [UK_Road_Collision_Analysis_2023.pbix](UK_Road_Collision_Analysis_2023.pbix) in Power BI Desktop. If prompted, reconnect the report to the relevant data source.
-6. Compare the report totals and distributions with the SQL outputs.
+## 11. How to reproduce the project
 
-See [Data Notes](docs/data-notes.md) for additional details.
+1. Download the 2023 collision-level dataset from the official [DfT Road Safety Open Data page](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data).
+2. Inspect and prepare the data in Microsoft Excel. The exact preparation steps are **[TO CONFIRM]**.
+3. Import the prepared data into MySQL and create/populate a table named `road_collisions_2023`.
+4. Run the queries in [UK_Road_Collision_Analysis_2023.sql](UK_Road_Collision_Analysis_2023.sql).
+5. Open [UK_Road_Collision_Analysis_2023.pbix](UK_Road_Collision_Analysis_2023.pbix) in Power BI Desktop.
+6. Reconnect the report to the relevant data source if Power BI requests it.
+7. Compare headline totals and selected category distributions in Power BI with the SQL outputs.
+
+**Reproduction limitation:** The SQL file contains analysis queries. It does not create the database table, import the source data or provide connection credentials. The original data and Excel preparation workbook are not included in this repository.
+
+## 12. Repository structure
+
+```text
+UK-Road-Collision-Analysis-2023/
+├── README.md
+├── .gitignore
+├── UK_Road_Collision_Analysis_2023.sql
+├── UK_Road_Collision_Analysis_2023.pbix
+├── Screenshot 2026-12-20 222135.png
+├── Screenshot 2026-12-21 020034.png
+└── docs/
+    ├── analysis-findings.md
+    ├── data-dictionary.md
+    ├── data-notes.md
+    └── project-methodology.md
+```
+
+The raw dataset and Excel workbook are not currently included.
+
+## 13. Next steps
+
+- Complete and verify the data dictionary against the prepared 51-column table.
+- Document the exact Excel preparation and data-quality checks.
+- Add a reproducible database setup/import guide if the required steps can be documented.
+- Replace local authority codes in the dashboard with readable district names.
+- Capture clean dashboard screenshots without recovery notifications or desktop overlays.
+- Validate the reported findings against the original dataset and reconcile the 12 records not included in the urban/rural totals.
 
 ## Author
 
 **Steven Donkoh**  
 [GitHub profile](https://github.com/stevendonkoh)
+
