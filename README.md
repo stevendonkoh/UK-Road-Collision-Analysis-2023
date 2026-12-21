@@ -158,7 +158,7 @@ This page compares severity across speed limits, lighting, road-surface and weat
 
 ![Severity and contributing factors dashboard](dashboard_2.png)
 
-**Screenshot context:** The second screenshot has the Area Type slicer set to **Rural**. Its local authority and junction figures therefore represent the filtered rural subset, not all 104,258 collisions. The local authority chart currently displays district codes rather than readable authority names.
+The page includes an **Area Type** slicer, allowing users to explore the relevant results by urban/rural classification. The local authority chart currently displays district codes rather than readable authority names.
 
 The interactive report is available as [UK_Road_Collision_Analysis_2023.pbix](UK_Road_Collision_Analysis_2023.pbix). Open it in Power BI Desktop; a data-source reconnection may be required.
 
@@ -183,7 +183,6 @@ These recommendations follow from the descriptive findings. They are not claims 
 - **Police-recorded data:** The dataset covers police-recorded personal-injury collisions, not every road incident.
 - **Geographic comparisons:** Local authority figures are not adjusted for population, road length or traffic exposure and should not be treated as direct safety rankings.
 - **Data preparation detail:** The repository does not include the original Excel preparation workbook or a full export of the 51-column schema.
-- **Dashboard filter:** Page 2's screenshot is filtered to Rural, so its values should not be compared directly with all-area totals without applying the same filter.
 
 ## 11. How to reproduce the project
 
@@ -205,8 +204,8 @@ UK-Road-Collision-Analysis-2023/
 ├── .gitignore
 ├── UK_Road_Collision_Analysis_2023.sql
 ├── UK_Road_Collision_Analysis_2023.pbix
-├── Screenshot 2026-12-20 222135.png
-├── Screenshot 2026-12-21 020034.png
+├── dasboard_1.png
+├── dashboard_2.png
 └── docs/
     ├── analysis-findings.md
     ├── data-dictionary.md
