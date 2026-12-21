@@ -2,9 +2,7 @@
 
 ## 1. Project approach
 
-This project follows a practical analytics workflow: source the data, inspect and prepare it, analyse it with SQL, communicate the results in Power BI, and validate key outputs.
-
-The objective is to describe patterns in 2023 police-recorded road collisions across Great Britain and make those patterns accessible through an interactive report.
+I used Excel to inspect and prepare the 2023 STATS19 collision records, MySQL to analyse them, and Power BI to present the results. The analysis focuses on collision frequency and severity across Great Britain.
 
 ## 2. Data acquisition
 
@@ -21,7 +19,7 @@ The collision-level table is the unit of analysis. The dataset covers Great Brit
 
 Microsoft Excel was used for the initial inspection and preparation of the source data before database analysis.
 
-The preparation stage is important because the quality of the subsequent SQL queries and dashboard depends on having a consistent working dataset. The project then used a prepared analysis table with the name `road_saftey_collision_analysis`.
+I loaded the prepared data into a MySQL table named `road_saftey_collision_analysis`.
 
 The prepared table contains 51 columns. It includes source collision attributes and descriptive or derived fields used in the analysis, such as:
 - `severity_label` — readable collision severity category.
@@ -29,7 +27,7 @@ The prepared table contains 51 columns. It includes source collision attributes 
 - `hour` — hour component of the collision time.
 - `time_period` — grouped time-of-day category.
 
-The SQL queries also apply CASE expressions to translate selected numeric source codes into descriptive labels. This makes outputs easier to read and present.
+I used `CASE` expressions to translate selected numeric codes into readable labels in the query results.
 
 ## 4. SQL analysis in MySQL
 
@@ -92,11 +90,11 @@ The second page explores severity across:
 - Junction characteristics.
 - Local authority districts.
 
-DAX was used for report calculations and measures. The visuals are intended to help a reader move from overall collision volume to the distribution of severity across selected factors.
+DAX was used for report calculations and measures. The report lets users move from the overall collision count to severity comparisons across the selected factors.
 
 ## 6. Validation and interpretation
 
-The project uses SQL outputs as a reference when reviewing the Power BI report. Headline totals and selected category distributions should be checked against the query results.
+I used the SQL results to check the headline totals and selected category distributions in the Power BI report.
 
 Interpretation follows three principles:
 
