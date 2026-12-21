@@ -150,13 +150,13 @@ The report contains two pages.
 
 This page presents the overall collision count, severity distribution, monthly trend, collisions by weekday and hour, and an urban/rural comparison.
 
-![Collision Overview dashboard](Screenshot%202026-12-20%20222135.png)
+![Collision Overview dashboard](dashboard_1.png)
 
 ### Page 2 — Severity & Contributing Factors
 
 This page compares severity across speed limits, lighting, road-surface and weather conditions, and presents local authority and junction-related charts.
 
-![Severity and contributing factors dashboard](Screenshot%202026-12-21%20020034.png)
+![Severity and contributing factors dashboard](dashboard_2.png)
 
 **Screenshot context:** The second screenshot has the Area Type slicer set to **Rural**. Its local authority and junction figures therefore represent the filtered rural subset, not all 104,258 collisions. The local authority chart currently displays district codes rather than readable authority names.
 
