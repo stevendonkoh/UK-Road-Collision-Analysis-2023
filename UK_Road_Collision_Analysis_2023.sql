@@ -1,3 +1,11 @@
+-- Project: Great Britain Road Collision Analysis (2023)
+-- Purpose: Descriptive SQL analysis of the prepared 2023 collision records.
+-- Prerequisite: The road_collisions_2023 table must already exist and be populated.
+-- This script contains analysis queries only; it does not create the table or import data.
+-- Percentage note: Window-function denominators are partitioned by the category
+-- being compared, so the result is generally a within-category severity share.
+-- No query logic has been changed as part of this documentation update.
+
 -- How did road collision vary within the year 2023
 	-- How many collision occured during the year
 SELECT 
@@ -122,7 +130,7 @@ GROUP BY
 ORDER BY
 	count_of_collisions DESC;
     
-    -- 
+    -- Compare collision frequency and severity across road type and speed-limit combinations.
 SELECT 
 	`road_type`,
     `speed_limit`,
