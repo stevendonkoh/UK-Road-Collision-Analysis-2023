@@ -40,15 +40,10 @@ The SQL script also converts selected coded fields into readable category labels
 | Microsoft Excel | Initial data inspection and preparation. |
 | MySQL | Store and query the prepared collision records. |
 | Microsoft Power BI | Build the interactive report and communicate results. |
-| DAX | Create calculations and measures in the Power BI report. |
-
-CSV refers to the source file format, not a tool used for analysis.
 
 ## 4. Data preparation and quality considerations
 
-The project workflow included inspecting and preparing the source data in Excel before loading the working dataset into MySQL.
-
-During analysis, particular attention was paid to the meaning of coded values and to the denominator used for severity percentages. The SQL queries translate selected numeric codes into human-readable labels so that the results can be interpreted in tables and reports.
+I inspected and prepared the source data in Excel before loading it into MySQL. In the SQL analysis, I translated selected numeric codes into readable labels and calculated severity percentages using the total collisions in each category as the denominator.
 
 When reproducing or extending the work:
 - Keep collision identifiers in a suitable data type so that formatting is not unintentionally altered.
@@ -58,7 +53,7 @@ When reproducing or extending the work:
 - Validate totals and category counts against the SQL outputs before publishing visuals.
 - Do not treat an unknown or missing category as equivalent to a known condition.
 
-This document describes the preparation workflow at a project level. It does not claim that every possible data-quality issue in the source data has been resolved.
+The repository does not contain a detailed log of every Excel change or a complete data-quality audit.
 
 ## 5. Analytical conventions
 
