@@ -1,0 +1,37 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.old
+*~
+~$*
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Python artefacts (only relevant if Python is added later)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Database exports and local credentials
+*.sql.gz
+*.dump
+*.sqlite
+*.db
+
+# Power BI temporary/recovery artefacts
+*.pbix.tmp
+*.pbit.tmp
