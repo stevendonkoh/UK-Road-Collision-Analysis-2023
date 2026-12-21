@@ -1,6 +1,6 @@
 -- Project: Great Britain Road Collision Analysis (2023)
 -- Purpose: Descriptive SQL analysis of the prepared 2023 collision records.
--- Prerequisite: The road_collisions_2023 table must already exist and be populated.
+-- Prerequisite: The road_saftey_collision_analysis table must already exist and be populated.
 -- This script contains analysis queries only; it does not create the table or import data.
 -- Percentage note: Window-function denominators are partitioned by the category
 -- being compared, so the result is generally a within-category severity share.
@@ -10,14 +10,14 @@
 	-- How many collision occured during the year
 SELECT 
 	COUNT(collision_index) AS number_of_collision
-FROM road_collisions_2023;
+FROM road_saftey_collision_analysis;
 
 	-- Which month recorded the most collision
 SELECT
 	DATE_FORMAT(`collision_date`,'%Y-%m') AS month_of_year,
     COUNT(collision_index) AS number_of_collisions
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	month_of_year
 ORDER BY
@@ -28,7 +28,7 @@ SELECT
 	`day_name` AS day_of_the_week,
     COUNT(`collision_index`) AS number_of_collisions
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY
 	day_of_the_week
 ORDER BY
@@ -41,7 +41,7 @@ SELECT
     `time_period` ,
     COUNT(`collision_index`) AS count_of_collisions
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	hour_of_collision,
     `time_period`
@@ -54,7 +54,7 @@ SELECT
     `severity_label`,
     COUNT(`collision_index`) AS count_of_collisions
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY
 	`time_period`,
     `severity_label`
@@ -69,7 +69,7 @@ SELECT
 	SUM(COUNT(`collision_index`)) OVER(
 		PARTITION BY `time_period`))*100,2) AS percentage_of_severity
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY
 	`time_period`,
     `severity_label`
@@ -86,7 +86,7 @@ SELECT
 	END AS Urban_or_rural_area,
     COUNT(`collision_index`) AS count_of_collisions
 FROM 
-		road_collisions_2023
+		road_saftey_collision_analysis
 GROUP BY
 	Urban_or_rural_area
 ORDER BY 
@@ -106,7 +106,7 @@ SELECT
 				WHEN `urban_or_rural_area` = 2 THEN 'Rural'
 			END) AS percentage_of_collision
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 WHERE 
 	`urban_or_rural_area` IN (1,2)
 GROUP BY
@@ -123,7 +123,7 @@ SELECT
     ROUND(COUNT(`collision_index`)*100/SUM(COUNT(`collision_index`))
 		OVER(PARTITION BY `speed_limit`),2) AS percentage_of_collision
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	`severity_label`,
     `speed_limit`
@@ -136,7 +136,7 @@ SELECT
     `speed_limit`,
     COUNT(`collision_index`) AS count_of_collisions
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	`road_type`,
     `speed_limit`
@@ -152,7 +152,7 @@ SELECT
     ROUND(COUNT(`collision_index`)*100/ SUM(COUNT(`collision_index`))
 		OVER(PARTITION BY `road_type` ,`speed_limit`),2) AS percentage_of_collision
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY
 	`speed_limit`,
     `road_type`,
@@ -176,7 +176,7 @@ SELECT
 	END AS Weather_condition,
     COUNT(`collision_index`) AS count_of_collisions
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	`weather_conditions`
 ORDER BY
@@ -200,7 +200,7 @@ SELECT
     `severity_label`,
     `collision_index`
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
     )
 SELECT
 	Weather_condition,
@@ -231,7 +231,7 @@ WITH light_info AS(
         `severity_label`,
         `collision_index`
 	FROM
-		road_collisions_2023
+		road_saftey_collision_analysis
 )
 SELECT
 	`severity_label`,
@@ -264,7 +264,7 @@ SELECT
     `severity_label`,
     `collision_index`
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 )
 SELECT
 	road_condition,
@@ -312,7 +312,7 @@ SELECT
     `severity_label`,
     `collision_index`
 FROM 
-	road_collisions_2023
+	road_saftey_collision_analysis
 )
 SELECT
 	junc_detail,
@@ -342,7 +342,7 @@ SELECT
 		SUM(COUNT(`collision_index`))OVER(PARTITION BY `local_authority_ons_district`),
         2) AS percentage_of_collision
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY
 	`local_authority_ons_district`,
     `severity_label`
@@ -366,7 +366,7 @@ SELECT
     )*100/
 	COUNT(`collision_index`),2) AS Fatal_collision_percentage
 FROM
-	road_collisions_2023
+	road_saftey_collision_analysis
 GROUP BY 
 	`local_authority_ons_district`
 HAVING
