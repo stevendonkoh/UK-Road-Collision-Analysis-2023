@@ -19,7 +19,7 @@ The Department for Transport catalogue identifies the Road Safety Data as availa
 - **Unit of analysis:** A recorded collision.
 - **Reporting period:** Calendar year 2023.
 - **Records analysed:** 104,258.
-- **Prepared project table:** `road_collisions_2023`.
+- **Prepared project table:** `road_saftey_collision_analysis`.
 - **Working analysis table width:** 51 columns, as recorded during the project.
 - **Geographic field used:** `local_authority_ons_district`.
 
@@ -84,13 +84,13 @@ The raw source file is not stored in this repository. Download it from the offic
 
 1. Download the 2023 collision-level data from the official DfT page.
 2. Inspect and prepare the data in Microsoft Excel.
-3. Import the prepared data into MySQL as `road_collisions_2023`.
+3. Import the prepared data into MySQL as `road_saftey_collision_analysis`.
 4. Run the queries in `UK_Road_Collision_Analysis_2023.sql`.
 5. Open the Power BI report in Power BI Desktop.
 6. Reconnect the report to the relevant data source if Power BI requests it.
 7. Validate headline totals and selected category distributions against the SQL results.
 
-**Important:** The SQL file contains analytical queries. It assumes that the `road_collisions_2023` table already exists and has been populated. It does not include a CREATE TABLE statement, source-data import procedure or database connection credentials.
+**Important:** The SQL file contains analytical queries. It assumes that the `road_saftey_collision_analysis` table already exists and has been populated. It does not include a CREATE TABLE statement, source-data import procedure or database connection credentials.
 
 ## 8. Limitations
 
