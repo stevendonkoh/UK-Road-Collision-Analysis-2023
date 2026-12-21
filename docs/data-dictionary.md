@@ -15,21 +15,21 @@ This dictionary describes the fields referenced by the project's SQL analysis an
 | Field | Description | Field origin | Notes / verification |
 |---|---|---|---|
 | `collision_index` | Identifier used to count recorded collisions. | Source field | Exact source type and uniqueness should be verified. |
-| `collision_date` | Date on which the collision occurred. | Source field | Used to derive monthly and weekday groupings. Used for monthly and weekday analysis. |
+| `collision_date` | Date on which the collision occurred. | Source field | Used for monthly and weekday analysis. |
 | `collision_time` | Time associated with the collision. | Source field | Used as the time value from which the hour grouping is obtained. |
-| `severity_label` | Readable collision severity category, such as Slight, Serious or Fatal. | Prepared / derived | Readable collision severity category used in the analysis. |
-| `day_name` | Day of the week associated with the collision date. | Derived | Day of the week derived from the collision date. |
-| `hour` | Hour component used for hourly collision analysis. | Derived | Hour component used for hourly collision analysis. |
-| `time_period` | Grouped time-of-day category used in severity comparisons. | Derived | Grouped time-of-day category used in severity comparisons. |
-| `urban_or_rural_area` | Urban/rural area classification. | Source field | SQL maps codes 1 and 2 to Urban and Rural, and code 3 to Unallocated. Codes are grouped into the labels shown. |
-| `speed_limit` | Recorded speed limit for the road at the collision location. | Source field | Recorded road speed limit. |
-| `road_type` | Classification of the road type. | Source field | SQL groups this field with speed limit and severity. Road classification used in comparisons with speed limit and severity. |
-| `weather_conditions` | Recorded weather condition at the time of the collision. | Source field | SQL contains readable mappings for codes 1–9; Codes are translated into the labels shown in the SQL script. |
+| `severity_label` | Readable collision severity category, such as Slight, Serious or Fatal. | Prepared / derived | Used to group collision records by severity. |
+| `day_name` | Day of the week associated with the collision date. | Derived | Day of the week derived from `collision_date`. |
+| `hour` | Hour component used for hourly collision analysis. | Derived | Hour extracted from `collision_time`. |
+| `time_period` | Grouped time-of-day category used in severity comparisons. | Derived | Groups the hour into a time-of-day category. |
+| `urban_or_rural_area` | Urban/rural area classification. | Source field | SQL maps codes 1, 2 and 3 to Urban, Rural and Unallocated. |
+| `speed_limit` | Recorded speed limit for the road at the collision location. | Source field | Compared with road type and collision severity. |
+| `road_type` | Classification of the road type. | Source field | Compared with speed limit and collision severity. |
+| `weather_conditions` | Recorded weather condition at the time of the collision. | Source field | Codes 1–9 are translated into labels in the SQL script. |
 | `light_conditions` | Recorded lighting condition at the time of the collision. | Source field | SQL maps selected codes to daylight and darkness categories. Codes used in the SQL script are listed below. |
-| `road_surface_conditions` | Recorded road-surface condition. | Source field | Recorded road-surface condition; the SQL script translates the codes used in the analysis into readable labels. |
-| `junction_detail` | Junction characteristics associated with the collision. | Source field | SQL analyses junction categories. Junction characteristics used in the junction analysis. |
-| `junction_detail_historic` | Historic junction-detail field referenced in the SQL analysis. | Source field / legacy field | SQL notes that this field uses a different code structure from `junction_detail`. Historic junction classification referenced in the SQL analysis. |
-| `local_authority_ons_district` | Local authority district identifier associated with the collision. | Source field | Values are ONS-style district codes. Contains ONS-style district identifiers used to group collisions by local authority. |
+| `road_surface_conditions` | Recorded road-surface condition. | Source field | Selected codes are translated into readable labels in the SQL script. |
+| `junction_detail` | Junction characteristics associated with the collision. | Source field | Used in the junction analysis. |
+| `junction_detail_historic` | Historic junction-detail field referenced in the SQL analysis. | Source field / legacy field | Uses a different code structure from `junction_detail`. |
+| `local_authority_ons_district` | Local authority district identifier associated with the collision. | Source field | ONS-style district codes used to group collisions by local authority. |
 
 ## Category mappings currently visible in SQL
 
@@ -72,17 +72,7 @@ The lighting mapping above lists only the codes explicitly present in the curren
 
 ## Notes
 
-The table contains additional source fields beyond the analysis fields listed above. The dictionary is intended as a reference to the fields used in the SQL analysis.
-
-- All 51 exact column names.
-- Data type for each column.
-- Plain-English definition and unit, where relevant.
-- Source field versus derived field.
-- Valid values and official code labels.
-- Missing-value and special-code meanings.
-- Whether the field is used in the SQL analysis or Power BI report.
-
-Do not assume that blank, unknown, not applicable, unallocated and out-of-range values mean the same thing. Keep those categories distinct where the source defines them separately.
+The working table contains 51 columns, but this dictionary lists only the fields referenced in the SQL analysis and supporting documentation. It is not a complete schema export. Where the source distinguishes blank, unknown, not applicable, unallocated and out-of-range values, those categories should not be treated as interchangeable.
 
 ## Source reference
 
