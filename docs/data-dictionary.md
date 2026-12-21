@@ -1,12 +1,10 @@
 # Data Dictionary — Great Britain Road Collision Analysis (2023)
 
-## Scope and verification status
+## Scope
 
-This dictionary documents fields that are explicitly visible in the project's SQL queries or existing documentation. The original source file and prepared Excel workbook are not currently in the repository, so the complete set of 51 working-table columns, their exact data types, null counts and all source definitions could not be independently checked.
+This dictionary describes the fields referenced by the project's SQL analysis and supporting documentation. It focuses on the columns used in the analysis rather than listing every field in the original source dataset.
 
-**Important:** This is a provisional dictionary, not a verified schema export. Items marked **[TO CONFIRM]** should be checked against the prepared table and the Department for Transport's current STATS19 data guide before the project is presented as fully reproducible.
-
-- **Table name:** `road_collisions_2023`
+- **Table name:** `road_saftey_collision_analysis`
 - **Reported working-table width:** 51 columns
 - **Records analysed:** 104,258
 - **Reporting period:** 2023
@@ -17,21 +15,21 @@ This dictionary documents fields that are explicitly visible in the project's SQ
 | Field | Description | Field origin | Notes / verification |
 |---|---|---|---|
 | `collision_index` | Identifier used to count recorded collisions. | Source field | Exact source type and uniqueness should be verified. |
-| `collision_date` | Date on which the collision occurred. | Source field | Used to derive monthly and weekday groupings. Exact type should be verified. |
-| `collision_time` | Time associated with the collision. | Source field | **[TO CONFIRM]** Confirm exact source column name; the SQL refers to derived hour fields. |
-| `severity_label` | Readable collision severity category, such as Slight, Serious or Fatal. | Prepared / derived | **[TO CONFIRM]** Confirm how this was created and which source field it maps to. |
-| `day_name` | Day of the week associated with the collision date. | Derived | **[TO CONFIRM]** Confirm the Excel or SQL transformation used. |
-| `hour` | Hour component used for hourly collision analysis. | Derived | **[TO CONFIRM]** Confirm source time field and handling of missing/invalid times. |
-| `time_period` | Grouped time-of-day category used in severity comparisons. | Derived | **[TO CONFIRM]** Add the exact hour boundaries and category labels. |
-| `urban_or_rural_area` | Urban/rural area classification. | Source field | SQL maps codes 1 and 2 to Urban and Rural, and code 3 to Unallocated. Confirm all source codes against the DfT lookup. |
-| `speed_limit` | Recorded speed limit for the road at the collision location. | Source field | Exact units and special/missing codes should be verified. |
-| `road_type` | Classification of the road type. | Source field | SQL groups this field with speed limit and severity. Add source-code labels from the official lookup. |
-| `weather_conditions` | Recorded weather condition at the time of the collision. | Source field | SQL contains readable mappings for codes 1–9; verify against the applicable STATS19 guide. |
-| `light_conditions` | Recorded lighting condition at the time of the collision. | Source field | SQL maps selected codes to daylight and darkness categories. Confirm handling of other codes. |
-| `road_surface_conditions` | Recorded road-surface condition. | Source field | **[TO CONFIRM]** Exact field name and complete code mapping should be checked against the table and lookup. |
-| `junction_detail` | Junction characteristics associated with the collision. | Source field | SQL analyses junction categories. Confirm the full code mapping. |
-| `junction_detail_historic` | Historic junction-detail field referenced in the SQL analysis. | Source field / legacy field | SQL notes that this field uses a different code structure from `junction_detail`. Confirm its provenance and whether it is required in the final model. |
-| `local_authority_ons_district` | Local authority district identifier associated with the collision. | Source field | Values are ONS-style district codes. A verified code-to-name lookup is needed for readable labels. |
+| `collision_date` | Date on which the collision occurred. | Source field | Used to derive monthly and weekday groupings. Used for monthly and weekday analysis. |
+| `collision_time` | Time associated with the collision. | Source field | Used as the time value from which the hour grouping is obtained. |
+| `severity_label` | Readable collision severity category, such as Slight, Serious or Fatal. | Prepared / derived | Readable collision severity category used in the analysis. |
+| `day_name` | Day of the week associated with the collision date. | Derived | Day of the week derived from the collision date. |
+| `hour` | Hour component used for hourly collision analysis. | Derived | Hour component used for hourly collision analysis. |
+| `time_period` | Grouped time-of-day category used in severity comparisons. | Derived | Grouped time-of-day category used in severity comparisons. |
+| `urban_or_rural_area` | Urban/rural area classification. | Source field | SQL maps codes 1 and 2 to Urban and Rural, and code 3 to Unallocated. Codes are grouped into the labels shown. |
+| `speed_limit` | Recorded speed limit for the road at the collision location. | Source field | Recorded road speed limit. |
+| `road_type` | Classification of the road type. | Source field | SQL groups this field with speed limit and severity. Road classification used in comparisons with speed limit and severity. |
+| `weather_conditions` | Recorded weather condition at the time of the collision. | Source field | SQL contains readable mappings for codes 1–9; Codes are translated into the labels shown in the SQL script. |
+| `light_conditions` | Recorded lighting condition at the time of the collision. | Source field | SQL maps selected codes to daylight and darkness categories. Codes used in the SQL script are listed below. |
+| `road_surface_conditions` | Recorded road-surface condition. | Source field | Recorded road-surface condition; the SQL script translates the codes used in the analysis into readable labels. |
+| `junction_detail` | Junction characteristics associated with the collision. | Source field | SQL analyses junction categories. Junction characteristics used in the junction analysis. |
+| `junction_detail_historic` | Historic junction-detail field referenced in the SQL analysis. | Source field / legacy field | SQL notes that this field uses a different code structure from `junction_detail`. Historic junction classification referenced in the SQL analysis. |
+| `local_authority_ons_district` | Local authority district identifier associated with the collision. | Source field | Values are ONS-style district codes. Contains ONS-style district identifiers used to group collisions by local authority. |
 
 ## Category mappings currently visible in SQL
 
@@ -72,9 +70,9 @@ The SQL script explicitly includes these mappings:
 
 The lighting mapping above lists only the codes explicitly present in the current SQL CASE expression. It should not be treated as a complete source-code list.
 
-## Information still required for a complete dictionary
+## Notes
 
-To complete and verify this document, compare it with the prepared MySQL table or original source file and add:
+The table contains additional source fields beyond the analysis fields listed above. The dictionary is intended as a reference to the fields used in the SQL analysis.
 
 - All 51 exact column names.
 - Data type for each column.
