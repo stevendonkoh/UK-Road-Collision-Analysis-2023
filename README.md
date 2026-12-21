@@ -18,7 +18,6 @@ I used **Microsoft Excel** for initial data inspection and preparation, **MySQL*
 | Working analysis table | `road_saftey_collision_analysis` |
 | Working-table width | 51 columns, as recorded during the project |
 | Tools | Microsoft Excel, MySQL and Microsoft Power BI |
-| DAX | Referenced in the existing project notes; specific measures require verification |
 
 ## 1. Business problem
 
